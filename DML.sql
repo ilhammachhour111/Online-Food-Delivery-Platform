@@ -1,16 +1,22 @@
 -- 2) DML INSERT
 -- Persons 1-7 customers, 8-10 delivery boys
-INSERT INTO person (full_name, email, phone, password_hash, person_type) VALUES
-('Ahmet Yilmaz',  'ahmet.yilmaz@gmail.com',   '+905331110001', 'hash_a1', 'Customer'),
-('Elif Demir',    'elif.demir@outlook.com',   '+905331110002', 'hash_a2', 'Customer'),
-('Mehmet Kaya',   'mehmet.kaya@gmail.com',  '+905331110003', 'hash_a3', 'Customer'),
-('Ayse Celik',    'ayse.celik@yahoo.com',   '+905331110004', 'hash_a4', 'Customer'),
-('John Smith',    'john.smith@gmail.com',   '+905331110005', 'hash_a5', 'Customer'),
-('Maria Garcia',  'maria.garcia@outlook.com','+905331110006', 'hash_a6', 'Customer'),
-('Zeynep Arslan', 'zeynep.arslan@gmail.com','+905331110007', 'hash_a7', 'Customer'),
-('Can Ozturk',    'can.ozturk@deliver.com', '+905331110008', 'hash_d1', 'DeliveryBoy'),
-('Burak Sahin',   'burak.sahin@deliver.com','+905331110009', 'hash_d2', 'DeliveryBoy'),
-('Deniz Aydin',   'deniz.aydin@deliver.com','+905331110010', 'hash_d3', 'DeliveryBoy');
+INSERT INTO person (full_name, email, password_hash, person_type) VALUES
+('Ahmet Yilmaz', 'ahmet.yilmaz@gmail.com', 'hash_a1', 'Customer'),
+('Elif Demir', 'elif.demir@outlook.com', 'hash_a2', 'Customer'),
+('Mehmet Kaya', 'mehmet.kaya@gmail.com', 'hash_a3', 'Customer'),
+('Ayse Celik', 'ayse.celik@yahoo.com', 'hash_a4', 'Customer'),
+('John Smith', 'john.smith@gmail.com', 'hash_a5', 'Customer'),
+('Maria Garcia', 'maria.garcia@outlook.com', 'hash_a6', 'Customer'),
+('Zeynep Arslan', 'zeynep.arslan@gmail.com', 'hash_a7', 'Customer'),
+('Can Ozturk', 'can.ozturk@deliver.com', 'hash_d1', 'DeliveryBoy'),
+('Burak Sahin', 'burak.sahin@deliver.com', 'hash_d2', 'DeliveryBoy'),
+('Deniz Aydin', 'deniz.aydin@deliver.com', 'hash_d3', 'DeliveryBoy');
+
+INSERT INTO person_phone (person_id, phone) VALUES
+(1, '+905331110001'), (2, '+905331110002'), (3, '+905331110003'),
+(4, '+905331110004'), (5, '+905331110005'), (6, '+905331110006'),
+(7, '+905331110007'), (8, '+905331110008'), (9, '+905331110009'),
+(10, '+905331110010');
 
 INSERT INTO customer (person_id, registration_date) VALUES
 (1, '2026-01-15'), (2, '2026-02-20'), (3, '2026-03-05'), (4, '2026-04-18'),
@@ -21,10 +27,16 @@ INSERT INTO delivery_boy (person_id, vehicle_type, vehicle_number, availability_
 (9,  'Bicycle',   'NC-202', 'Busy'),
 (10, 'Car',       'NC-303', 'Available');
 
-INSERT INTO restaurant (name, phone, email, address, opening_hours) VALUES
-('Kebab House', '+903922220001', 'info@kebabhouse.com', 'Ataturk Ave 12, Nicosia', '10:00-23:00'),
-('Pizza Palace','+903922220002', 'hello@pizzapalace.com','Harbour St 5, Kyrenia',   '11:00-00:00'),
-('Sushi Zen',   '+903922220003', 'contact@sushizen.com', 'Salamis Rd 44, Famagusta','12:00-22:30');
+INSERT INTO restaurant (name, email, address) VALUES
+('Kebab House', 'info@kebabhouse.com', 'Ataturk Ave 12, Nicosia'),
+('Pizza Palace', 'hello@pizzapalace.com', 'Harbour St 5, Kyrenia'),
+('Sushi Zen', 'contact@sushizen.com', 'Salamis Rd 44, Famagusta');
+
+INSERT INTO restaurant_phone (restaurant_id, phone) VALUES
+(1, '+903922220001'), (2, '+903922220002'), (3, '+903922220003');
+
+INSERT INTO restaurant_opening_hours (restaurant_id, opening_hours) VALUES
+(1, '10:00-23:00'), (2, '11:00-00:00'), (3, '12:00-22:30');
 
 INSERT INTO menu (restaurant_id, menu_name, description) VALUES
 (1, 'Main Dishes',        'Grilled specialties'),
@@ -131,8 +143,10 @@ UPDATE payment SET payment_status = 'Paid', paid_at = '2026-12-08 19:35'
 WHERE order_id = 8 AND payment_status = 'Pending';
 
 -- DELETE 1: add a temporary customer, then delete it (cascades to customer)
-INSERT INTO person (full_name, email, phone, password_hash, person_type)
-VALUES ('Temp User', 'temp.user@test.com', '+905339999999', 'hash_t', 'Customer');
+INSERT INTO person (full_name, email, password_hash, person_type)
+VALUES ('Temp User', 'temp.user@test.com', 'hash_t', 'Customer');
+INSERT INTO person_phone (person_id, phone)
+SELECT person_id, '+905339999999' FROM person WHERE email = 'temp.user@test.com';
 INSERT INTO customer (person_id)
 SELECT person_id FROM person WHERE email = 'temp.user@test.com';
 DELETE FROM person WHERE email = 'temp.user@test.com';
@@ -142,9 +156,12 @@ DELETE FROM cart WHERE status = 'Abandoned';
 
 -- Show the inserted records (take screenshots of these for the report)
 SELECT * FROM person;
+SELECT * FROM person_phone;
 SELECT * FROM customer;
 SELECT * FROM delivery_boy;
 SELECT * FROM restaurant;
+SELECT * FROM restaurant_phone;
+SELECT * FROM restaurant_opening_hours;
 SELECT * FROM menu;
 SELECT * FROM food;
 SELECT * FROM menu_food;
