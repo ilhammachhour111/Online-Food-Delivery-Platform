@@ -75,12 +75,14 @@ WHERE f.price > (SELECT AVG(f2.price) FROM food f2
 ORDER BY r.name, f.price DESC;
 
 -- Q9. String functions: UPPER, SPLIT_PART, LENGTH, SUBSTRING, CONCAT
-SELECT UPPER(full_name) AS name_upper,
-       SPLIT_PART(email, '@', 2) AS email_domain,
-       LENGTH(full_name) AS name_length,
-       CONCAT(SUBSTRING(phone FROM 1 FOR 6), '****') AS masked_phone
-FROM person
-WHERE person_type = 'Customer'
+SELECT UPPER(p.full_name) AS name_upper,
+       SPLIT_PART(p.email, '@', 2) AS email_domain,
+       LENGTH(p.full_name) AS name_length,
+       STRING_AGG(CONCAT(SUBSTRING(pp.phone FROM 1 FOR 6), '****'), ', ' ORDER BY pp.phone) AS masked_phones
+FROM person p
+JOIN person_phone pp ON pp.person_id = p.person_id
+WHERE p.person_type = 'Customer'
+GROUP BY p.person_id, p.full_name, p.email
 ORDER BY email_domain, name_upper;
 
 -- Q10. Date functions: customer tenure
