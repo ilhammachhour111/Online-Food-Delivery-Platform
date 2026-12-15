@@ -1,7 +1,8 @@
 -- 0) CLEAN START (safe to re-run)
 DROP TABLE IF EXISTS delivery, payment, order_item, orders, cart_item, cart,
-                     address, menu_food, food, menu, restaurant,
-                     delivery_boy, customer, person CASCADE;
+                     address, menu_food, food, menu, restaurant_opening_hours,
+                     restaurant_phone, restaurant, delivery_boy, customer,
+                     person_phone, person CASCADE;
 
 -- 1) DDL
 -- PERSON (supertype of the disjoint ISA)
@@ -9,11 +10,17 @@ CREATE TABLE person (
     person_id SERIAL PRIMARY KEY,
     full_name VARCHAR(100) NOT NULL,
     email VARCHAR(120) NOT NULL UNIQUE,
-    phone VARCHAR(20) NOT NULL,
     password_hash VARCHAR(255) NOT NULL,
     person_type VARCHAR(15) NOT NULL
         CHECK (person_type IN ('Customer', 'DeliveryBoy')),
     UNIQUE (person_id, person_type) -- needed for the disjoint ISA FKs
+);
+
+-- PERSON.Phone is multivalued .
+CREATE TABLE person_phone (
+    person_id INT NOT NULL REFERENCES person (person_id) ON DELETE CASCADE,
+    phone VARCHAR(20) NOT NULL,
+    PRIMARY KEY (person_id, phone)
 );
 
 -- CUSTOMER (subtype). person_type is forced to 'Customer' => disjointness
@@ -42,10 +49,22 @@ CREATE TABLE delivery_boy (
 CREATE TABLE restaurant (
     restaurant_id SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
-    phone VARCHAR(20) NOT NULL,
     email VARCHAR(120) NOT NULL UNIQUE,
-    address VARCHAR(200) NOT NULL,
-    opening_hours VARCHAR(60) NOT NULL
+    address VARCHAR(200) NOT NULL
+);
+
+-- RESTAURANT.Phone is multivalued .
+CREATE TABLE restaurant_phone (
+    restaurant_id INT NOT NULL REFERENCES restaurant (restaurant_id) ON DELETE CASCADE,
+    phone VARCHAR(20) NOT NULL,
+    PRIMARY KEY (restaurant_id, phone)
+);
+
+-- RESTAURANT.OpeningHours is multivalued .
+CREATE TABLE restaurant_opening_hours (
+    restaurant_id INT NOT NULL REFERENCES restaurant (restaurant_id) ON DELETE CASCADE,
+    opening_hours VARCHAR(60) NOT NULL,
+    PRIMARY KEY (restaurant_id, opening_hours)
 );
 
 -- restaurant "offers" menu (total participation of MENU)
