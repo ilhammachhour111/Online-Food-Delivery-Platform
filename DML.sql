@@ -154,7 +154,7 @@ DELETE FROM person WHERE email = 'temp.user@test.com';
 -- DELETE 2: remove the abandoned cart (its items are deleted by cascade)
 DELETE FROM cart WHERE status = 'Abandoned';
 
--- Show the inserted records (take screenshots of these for the report)
+
 SELECT * FROM person;
 SELECT * FROM person_phone;
 SELECT * FROM customer;
