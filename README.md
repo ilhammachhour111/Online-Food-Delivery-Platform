@@ -24,95 +24,57 @@ Use SQL queries to retrieve, analyze, and manage data.
 
 Technologies Used
 
-PostgreSQL – Relational database management system.
+PostgreSQL: Relational database management system.
 
-SQL – Database creation, manipulation, and querying.
+SQL: Database creation, manipulation, and querying.
 
-pgAdmin – Database management and SQL execution.
+pgAdmin: Database management and SQL execution.
 
-GitHub – Project documentation and version control.
+GitHub: Project documentation and version control.
 
 Database Structure
 
-The database contains the following main tables:
+The database consists of the following tables:
 
-Table
+person: Stores general personal information.
 
-Description
+person_phone: Stores phone numbers for people.
 
-person
+customer: Stores customer-specific information.
 
-Stores general personal information.
+delivery_boy: Stores delivery personnel information.
 
-person_phone
+restaurant: Stores restaurant details.
 
-Stores phone numbers for people.
+restaurant_phone: Stores restaurant phone numbers.
 
-customer
+restaurant_opening_hours: Stores restaurant opening hours.
 
-Stores customer-specific information.
+menu: Stores restaurant menus.
 
-delivery_boy
+food: Stores available food items.
 
-Stores delivery personnel information.
+menu_food: Connects menus with food items.
 
-restaurant
+address: Stores customer delivery addresses.
 
-Stores restaurant details.
+cart: Stores customer shopping carts.
 
-restaurant_phone
+cart_item: Stores items added to shopping carts.
 
-Stores restaurant phone numbers.
+orders: Stores customer orders.
 
-restaurant_opening_hours
+order_item: Stores the food items included in orders.
 
-Stores restaurant opening hours.
+payment: Stores payment information.
 
-menu
-
-Stores restaurant menus.
-
-food
-
-Stores available food items.
-
-menu_food
-
-Connects menus with food items.
-
-address
-
-Stores customer delivery addresses.
-
-cart
-
-Stores customer shopping carts.
-
-cart_item
-
-Stores items added to shopping carts.
-
-orders
-
-Stores customer orders.
-
-order_item
-
-Stores the food items included in orders.
-
-payment
-
-Stores payment information.
-
-delivery
-
-Stores delivery information.
+delivery: Stores delivery information.
 
 Database Implementation
 
 DDL – Data Definition Language
 
-DDL statements were used to create the database structure, including:
+DDL statements were used to create and define the database structure, including:
 
 Creating tables.
 
@@ -130,17 +92,17 @@ DML statements were used to insert, update, delete, and retrieve data.
 
 The project includes:
 
-INSERT statements to populate the tables.
+INSERT: Populating the database tables with sample records.
 
-SELECT statements to display table records.
+SELECT: Retrieving and displaying records from the tables.
 
-UPDATE statements to modify existing records.
+UPDATE: Modifying existing records.
 
-DELETE statements to remove records and demonstrate cascading deletion.
+DELETE: Removing records and demonstrating cascading deletion.
 
 SQL Queries and Demonstrations
 
-The project includes SQL queries demonstrating different database concepts:
+The project includes 19 SQL queries demonstrating different database concepts:
 
 Order overview using multiple JOIN operations.
 
@@ -195,20 +157,6 @@ Composite Keys: Used in tables that represent multivalued attributes and relatio
 Data Integrity: Constraints and indexes help maintain consistent and valid data.
 
 Historical Pricing: Order and cart items store their unit prices at the time of the transaction.
-
-How to Run the Project
-
-Install PostgreSQL and pgAdmin.
-
-Open pgAdmin and connect to your PostgreSQL server.
-
-Create a new database for the project.
-
-Open the SQL script in the Query Tool.
-
-Execute the SQL statements in the appropriate order.
-
-Run the SELECT queries to verify the inserted data and database operations.
 
 
 Course Information
