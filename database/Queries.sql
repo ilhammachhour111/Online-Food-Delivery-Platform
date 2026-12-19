@@ -162,7 +162,7 @@ JOIN order_item oi ON oi.order_id = o.order_id
 GROUP BY o.order_id, o.total_amount
 HAVING o.total_amount <> SUM(oi.quantity * oi.unit_price);
 
--- Q19 (bonus). Menu contents per restaurant: STRING_AGG over the M:N table
+-- Q19 . Menu contents per restaurant: STRING_AGG over the M:N table
 SELECT r.name AS restaurant, m.menu_name,
        STRING_AGG(f.name, ', ' ORDER BY f.name) AS foods
 FROM menu m
